@@ -15,6 +15,9 @@ body.content-align-left.menu-type-12 {
     left: 260px;
     margin-left: 30px;
     margin-right: 30px;
+    // -- the column is full width since the flex layout; without this the 260px offset pushed its right
+    // quarter off the screen (pictures demo). 320px = offset + both margins.
+    width: calc(100% - 320px);
   }
 
 }
