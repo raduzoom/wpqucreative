@@ -73,16 +73,7 @@ body .the-content-con .the-content.template-is-portfolio-no-filters:not(.excerpt
 
 
 
-.feature-content {
-  > .the-variable-heading + .qucreative-hr-small {
-    margin-top: 15px !important;
-  }
-
-  > h5.the-variable-heading + .qucreative-hr-small {
-    margin-top: 18px !important;
-  }
-}
-;
+// -- .feature-content's small rule: css_inc/_bulletFeatures.scss (only bullet features print it)
 
 
 

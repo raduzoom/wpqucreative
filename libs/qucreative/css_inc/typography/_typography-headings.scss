@@ -17,6 +17,13 @@ h6 {
   margin-bottom: 0;
 }
 
+// -- h6 keeps its taller line (css_inc/_headings.scss, 2018): the small rule after it is pulled up 7px into
+// that space, and at 1.15 it crossed the text (docs/design.md in wpqucreative)
+h6,
+.h6 {
+  line-height: 1.57;
+}
+
 
 .h1,
 .h2,

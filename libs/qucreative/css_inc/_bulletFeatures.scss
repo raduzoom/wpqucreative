@@ -591,3 +591,14 @@ div[class*="col-"].bullet-feature {
 }
 
 
+// -- the small rule under a feature's heading sits below it; the generic h6 + rule pulls it up 7px into the
+// heading (css_inc/_headings.scss), which crossed the letters. 2018 values; was only in parts/qu-blog.css.
+.feature-content {
+  > .the-variable-heading + .qucreative-hr-small {
+    margin-top: 15px !important;
+  }
+
+  > h5.the-variable-heading + .qucreative-hr-small {
+    margin-top: 18px !important;
+  }
+}
