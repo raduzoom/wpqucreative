@@ -475,6 +475,23 @@ if (!function_exists('qucreative_enqueue_theme_style')) {
   }
 }
 
+if (!function_exists('qucreative_use_part_style')) {
+  /**
+   * Load one of the theme's feature stylesheets in libs/qucreative/parts/, for the page or the markup that
+   * needs it (qu-extend calls it for dark sections and bands). Other names are ignored.
+   *
+   * @param string $name 'qu-dark-mode', 'qu-part-verticalMenuType', 'qu-with-admin-bar' or 'qu-ajax-style'
+   * @return void
+   */
+  function qucreative_use_part_style($name) {
+    $parts = array('qu-dark-mode', 'qu-part-verticalMenuType', 'qu-with-admin-bar', 'qu-ajax-style');
+    if (!in_array($name, $parts, true)) {
+      return;
+    }
+    qucreative_enqueue_theme_style($name, 'libs/qucreative/parts/' . $name . '.css');
+  }
+}
+
 if (!function_exists('qucreative_enqueue_theme_script')) {
   /**
    * Enqueue a script that ships with the theme, in the footer, versioned by its modification time.

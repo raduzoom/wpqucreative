@@ -26,12 +26,25 @@ function qucreative_view_enqueue_in_head(QuCreativeView $quView){
     $transitionTarget = $bgTransition;
 
       qucreative_enqueue_theme_style('qucreative-transition', 'libs/qucreative/parts/transitions/bg_transition-'.$transitionTarget.'.css');
+      if ($transitionTarget === 'fade') {
+        // -- the page content fades too: header.php gives .main-container the class transition-fade
+        qucreative_enqueue_theme_style('qucreative-transition-content', 'libs/qucreative/parts/transitions/transitions-fade.css');
+      }
   }
 
   if (
     $quView->quMain->theme_data['menu_type_attr'] === QUCREATIVE_VIEW_HORIZONTAL_MENU_TYPE_CSS_CLASS) {
 
     qucreative_enqueue_theme_style('qucreative-part-menu-horizontal', 'libs/qucreative/parts/qu-part-horizontalMenuType.css');
+  }
+  if ($quView->quMain->theme_data['menu_type_attr'] === QUCREATIVE_VIEW_VERTICAL_MENU_TYPE_CSS_CLASS) {
+    qucreative_use_part_style('qu-part-verticalMenuType');
+  }
+  if (is_admin_bar_showing()) {
+    qucreative_use_part_style('qu-with-admin-bar');
+  }
+  if ($quView->quMain->get_theme_mod_and_sanitize('enable_ajax') === 'on') {
+    qucreative_use_part_style('qu-ajax-style');
   }
 
   // -- enqueue menu type
