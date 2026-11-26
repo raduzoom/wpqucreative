@@ -267,6 +267,7 @@
 
 .zoombox-maincon.skin-darkfull .css-preloader,
 .zoombox-maincon.skin-whitefull .css-preloader {
+  $size: 60px; // 2018 value; the variable was only defined further down
   width: $size;
   height: $size;
   margin-top: -($size/2);
