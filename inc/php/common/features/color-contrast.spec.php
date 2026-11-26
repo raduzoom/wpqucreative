@@ -22,6 +22,13 @@ assert(qucreative_color_readable_on_light('#1e3a8a') == '#1e3a8a');
 
 // -- light colours get dark text and a darker shade
 assert(qucreative_color_on('#ffcc00') == '#1a1a1a');
+// -- a mid-tone highlight where neither white (4.0:1) nor #1a1a1a (4.3:1) reaches 4.5:1: black does (5.2:1)
+assert(qucreative_color_on('#c926ff') == '#000000', 'mid-tone purple: ' . qucreative_color_on('#c926ff'));
+// -- white beats #1a1a1a there but still fails (4.25:1, 4.29:1): black passes, so black, not white
+assert(qucreative_color_on('#8a5cf6') == '#000000', 'violet: ' . qucreative_color_on('#8a5cf6'));
+assert(qucreative_color_on('#7a7a7a') == '#000000', 'grey: ' . qucreative_color_on('#7a7a7a'));
+// -- white still wins where it passes, even if black would be higher
+assert(qucreative_color_on('#767676') == '#ffffff');
 assert(qucreative_color_contrast(qucreative_color_rgb(qucreative_color_readable_on_light('#ffcc00')), qucreative_color_rgb('#efefef')) >= 4.5);
 
 // -- formats

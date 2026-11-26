@@ -66,8 +66,8 @@ function qucreative_color_contrast($rgbA, $rgbB) {
 }
 
 /**
- * Text colour for a background of this colour: white when it reaches 4.5:1, otherwise
- * QUCREATIVE_COLOR_DARK_TEXT (or white, if that contrasts better).
+ * Text colour for a background of this colour: the first of white, QUCREATIVE_COLOR_DARK_TEXT and black
+ * that reaches 4.5:1 (docs/accessibility.md in wpqucreative).
  *
  * @param string $hex
  * @return string|null '#rrggbb', null for an invalid colour
@@ -77,14 +77,23 @@ function qucreative_color_on($hex) {
   if ($rgb === null) {
     return null;
   }
-  $white = array(255, 255, 255);
-  $dark = qucreative_color_rgb(QUCREATIVE_COLOR_DARK_TEXT);
-  if (qucreative_color_contrast($white, $rgb) >= QUCREATIVE_COLOR_CONTRAST_MIN
-    || qucreative_color_contrast($white, $rgb) >= qucreative_color_contrast($dark, $rgb)) {
-    return '#ffffff';
+  // -- the first that reaches 4.5:1, in this order: white, the theme's dark ink, black;
+  // none does (only possible for black at the very middle): the one with the most contrast
+  $candidates = array('#ffffff' => array(255, 255, 255), QUCREATIVE_COLOR_DARK_TEXT => qucreative_color_rgb(QUCREATIVE_COLOR_DARK_TEXT), '#000000' => array(0, 0, 0));
+  $best = '#ffffff';
+  $bestRatio = 0;
+  foreach ($candidates as $text => $textRgb) {
+    $ratio = qucreative_color_contrast($textRgb, $rgb);
+    if ($ratio >= QUCREATIVE_COLOR_CONTRAST_MIN) {
+      return $text;
+    }
+    if ($ratio > $bestRatio) {
+      $best = $text;
+      $bestRatio = $ratio;
+    }
   }
 
-  return QUCREATIVE_COLOR_DARK_TEXT;
+  return $best;
 }
 
 /**

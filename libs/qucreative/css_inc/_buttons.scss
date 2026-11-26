@@ -1,5 +1,6 @@
 .antfarm-btn {
-  background-color: #aaaaaa;
+  // -- #737373: white reaches 4.7:1 (was #aaaaaa, 2.3:1); docs/accessibility.md in wpqucreative
+  background-color: #737373;
   color: #FFFFFF;
   font-weight: bold;
   font-size: 14px;
