@@ -200,3 +200,48 @@ div[class^="team-member-element"].shape-circle {
   left: auto;
   right: 140px;
 }
+
+
+// -- small screens: a smaller photo so the name fits beside it. Here, after the base rules, because this partial
+// compiles into qu-extend's qu-plugin-team-member.css, which loads after the theme's responsive rules.
+@media (max-width: 520px) {
+  // -- the role keeps the 2018 ellipsis; names wrap at every width (end of this file)
+  .team-member-element {
+    .meta-con {
+
+      .the-role {
+        width: 100%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+  .team-member-element .pic-con {
+    width: 118px;
+    height: 118px;
+    margin-right: 20px;
+  }
+  // -- the name box takes what's left beside the 118px photo, so long names end in an ellipsis instead of
+  // running off the screen (2018 didn't limit it either)
+  .team-member-element .meta-con {
+    max-width: calc(100% - 138px);
+  }
+  .team-member-element:before {
+    display: none;
+  }
+  .team-member-element:after {
+    display: none;
+  }
+}
+
+// -- names wrap onto a second line rather than being cut ("Frank Jo…"), at every width: the member box is nowrap
+// (photo and names side by side), so the names need their own wrapping. Roles keep the 2018 ellipsis.
+.team-member-element .meta-con {
+  .first-name,
+  .sur-name {
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+}
