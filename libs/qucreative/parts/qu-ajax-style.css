@@ -1,1 +1,1 @@
-body.qucreative-view-ajax-animation-transitioning .ajax-preloader{bottom:0;right:0}/*# sourceMappingURL=qu-ajax-style.css.map */
+@view-transition{navigation:auto}.main-bg-con{view-transition-name:qu-main-bg}::view-transition-old(root),::view-transition-new(root),::view-transition-old(qu-main-bg),::view-transition-new(qu-main-bg){animation-duration:.35s}@media(prefers-reduced-motion: reduce){@view-transition{navigation:none}}/*# sourceMappingURL=qu-ajax-style.css.map */
