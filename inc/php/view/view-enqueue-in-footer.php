@@ -13,6 +13,8 @@ function qucreative_view_enqueue_in_footer(QuCreativeView $quView){
   $qucreative_main = $quView->quMain;
   qucreative_enqueue_theme_script(QUCREATIVE_ID, 'libs/qucreative/qucreative.js', array('jquery'));
   qucreative_enqueue_theme_style(QUCREATIVE_ID.'-misc', 'libs/qucreative/qu-misc.css');
+  // -- band backgrounds, WPBakery row spacing, sidebar and footer blocks (docs/asset-loading.md)
+  qucreative_enqueue_theme_style('qu-footer', 'libs/qucreative/parts/qu-footer.css');
 
   // Accessibility: Skip link focus fix
   qucreative_enqueue_theme_script('qucreative-skip-link-focus-fix', 'inc/js/skip-link-focus-fix.js');
