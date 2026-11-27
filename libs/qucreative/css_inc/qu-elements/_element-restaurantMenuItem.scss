@@ -187,7 +187,9 @@
 .restaurant-menu-item .dots {
   display: block;
   overflow: hidden;
-  background-image: url(../../../../assets/img/dot2px.svg);
+  // -- compiled only into qu-extend's libs/qushortcodes/shortcodes/qu-plugin-restaurant-menu.css: the dotted
+  // leader is qu-extend's own copy (the old ../../../../assets path pointed at wp-content/plugins/assets)
+  background-image: url(../../tabsandaccordions/img/dot2px.svg);
   height: 2px;
   position: relative;
 
