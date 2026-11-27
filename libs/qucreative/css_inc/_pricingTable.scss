@@ -67,7 +67,7 @@
   }
 
   a.signup-button:hover {
-    background-color: $color_highlight;
+    background-color: var(--qu-color-highlight);
     color: var(--qu-color-on-highlight);
     border: 2px solid transparent;
     text-decoration: none;

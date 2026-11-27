@@ -13,8 +13,9 @@
 
 }
 .the-content-sheet-dark {
-  // -- on a dark sheet the highlight as picked reads better than the shade darkened for light backgrounds
-  --qu-colors-hightlight-text: var(--qu-color-highlight);
+  // -- on a dark sheet the highlight as picked, lightened only when it doesn't reach 4.5:1 on #191919, reads better
+  // than the shade darkened for light backgrounds (qucreative_color_readable_on_dark(); docs/accessibility.md)
+  --qu-colors-hightlight-text: var(--qu-colors-hightlight-text-dark, #{$color_highlight_text_dark});
 
   .row-from-antfarm-latest-posts-2 {
     a.post-main-link {
@@ -145,6 +146,12 @@ body .the-content-sheet.the-content-sheet-dark .section-title-divider-box {
     color: #aaa;
   }
 
+  // -- the period under the price is #737373 on light sections (3.71:1 here): the dark section's text grey
+  // (docs/accessibility.md)
+  .qucreative-pricing-table .price-date {
+    color: #aaaaaa;
+  }
+
   .dzs-tabs.skin-qucreative .tabs-content .tab-content,
   .dzs-tabs.skin-qucreative .tabs-menu .tab-menu-con,
   .dzs-tabs.skin-qucreative.is-toggle .tabs-menu .tab-menu-con .tab-menu {
@@ -220,6 +227,14 @@ body .the-content-sheet.the-content-sheet-dark .section-title-divider-box {
   .qucreative-pricing-table a.signup-button:hover {
     background-color: $color_highlight;
     border-color: $color_highlight;
+  }
+
+  // -- the grey button's and the pricing sign-up's hovers fill with the highlight: their labels must switch with it,
+  // for the default highlight too (qu-extend prints its label rule only for a picked one), and over this section's
+  // white sign-up label (docs/accessibility.md)
+  .antfarm-btn.style-default:hover,
+  .qucreative-pricing-table a.signup-button:hover {
+    color: var(--qu-color-on-highlight);
   }
 
 

@@ -46,7 +46,7 @@ Faster pages and more readable text. Every site gets the new defaults on update;
 * Page content shows from the first paint; only the background animates in. The preloader is now a Customizer option, off by default.
 * Reduced motion: near-instant transitions and no preloader for visitors who ask for less motion.
 * Readability: body text 16px with 1.6 line height, lines capped at about 70 characters; headings scale down on phones.
-* Accessibility: darker greys; text on and in the highlight colour adjusts to stay readable for any highlight; links in text underlined; larger tap targets in the post meta; labelled comment box; overlay menu works with the keyboard.
+* Accessibility: darker greys; text on and in the highlight colour adjusts to stay readable for any highlight (highlight-coloured links and accents are darker, and nearly black with bright, saturated highlights); links in text underlined; larger tap targets in the post meta; labelled comment box; overlay menu works with the keyboard.
 * Page title readable on pages without a background image; menu panel darker on those pages.
 * Sidebar search box restyled; lighter widget link lists; tighter spacing after quotes.
 * Fixed: single posts showed the posts page title when the site lists latest posts; two menu background images pointed to a missing folder.

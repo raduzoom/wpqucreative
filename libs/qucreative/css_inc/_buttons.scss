@@ -30,7 +30,9 @@ a.antfarm-btn:last-child {
   margin-right: 0;
 }
 
-a.antfarm-btn:focus {
+// -- keeps the grey button's label white over a link focus colour; weaker than every style's own label colour,
+// so a focused button keeps its resting label (docs/accessibility.md in wpqucreative)
+a:where(.antfarm-btn):focus {
   color: #ffffff;
 }
 

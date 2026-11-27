@@ -28,9 +28,10 @@ $color_button_hover: #555555;
 $color_feature_box_bg: #d1b97e;
 $color_meta_day_bg: #000000;
 $color_highlight: #97c1cf;
-// -- derived from $color_highlight, must match qucreative_color_on() / qucreative_color_readable_on_light()
-// (inc/php/common/features/color-contrast.php; its spec checks): text on a highlight background, and
-// highlight-coloured text on light backgrounds
+// -- derived from $color_highlight, must match qucreative_color_on() / qucreative_color_readable_on_light() /
+// qucreative_color_readable_on_dark() (inc/php/common/features/color-contrast.php; its spec checks): text on a
+// highlight background, highlight-coloured text on light backgrounds, and on dark sections (#191919)
 $color_on_highlight: #1a1a1a;
-$color_highlight_text: #587078;
+$color_highlight_text: #3c4d53;
+$color_highlight_text_dark: #97c1cf;
 
