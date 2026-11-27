@@ -119,6 +119,9 @@ function qucreative_filter_body_classes( $classes, $class ) {
 
   if($qucreative_main->theme_data['menu_type']=='menu-type-5' || $qucreative_main->theme_data['menu_type']=='menu-type-6'){
     $qucreative_main->theme_data['body_class'].=' qucreative-ribbon-menu';
+    // -- always sticky: from the server, so the column is in place from the first paint instead of moving
+    // when the script adds the class (docs/page-load-and-preloader.md in wpqucreative)
+    $qucreative_main->theme_data['body_class'].=' menu-is-sticky';
   }
 
 

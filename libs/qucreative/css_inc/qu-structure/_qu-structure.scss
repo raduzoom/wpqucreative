@@ -34,6 +34,9 @@
 
   >.the-content-and-title-con{
     flex: 100;
+    // -- with min-width: auto a wide child (a slider sized before the column moved) stretched the column
+    // past the window (restaurant, 1001-1300px; docs/page-load-and-preloader.md in wpqucreative)
+    min-width: 0;
   }
 }
 .the-content-con {

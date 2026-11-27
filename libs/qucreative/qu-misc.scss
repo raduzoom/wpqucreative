@@ -53,9 +53,10 @@ below the fold stuff
   color: #fff;
   right: 0;
 
-  white-space: nowrap;
-  // overflow: hidden;
-  text-overflow: ellipsis;
+  // -- a long title wraps onto balanced lines: on one line (nowrap) it ran past the window between 1001 and
+  // ~1100px, and the ellipsis never showed (docs/design.md in wpqucreative, "Page title")
+  text-wrap: balance;
+  overflow-wrap: break-word;
   width: auto;
   line-height: 1;
   font-weight: 900;
