@@ -17,7 +17,8 @@ function qucreative_action_single_before_the_content() {
 
   $post_type_for_portfolio = 'quextend_port_items';
 
-  if (strpos($content, '[vc_section') === false && !($post && ($post->post_type == $post_type_for_portfolio)) && ($qucreative_main->theme_data['page_type'] != 'page-portfolio')) {
+  // -- a page made of sections (shortcode or qu-extend/section block) isn't a content sheet
+  if (strpos($content, '[vc_section') === false && strpos($content, '<!-- wp:qu-extend/section') === false && !($post && ($post->post_type == $post_type_for_portfolio)) && ($qucreative_main->theme_data['page_type'] != 'page-portfolio')) {
     $qucreative_main->theme_data['content_acts_as_sheet'] = true;
   }
 
