@@ -91,6 +91,12 @@ do_action('qucreative_hook_before_html');
 
   $quSidebar = $qucreative_main->quCreativeView->sidebar_get();
 
+  // -- a plain-colour background shows from the first paint (docs/page-load-and-preloader.md in wpqucreative)
+  $placeholderBgCss = qucreative_view_placeholder_bg_css($qucreative_main->theme_data['js_options']['images_arr'] ?? '');
+  if ($placeholderBgCss) {
+    echo '<style id="qucreative-placeholder-bg">' . $placeholderBgCss . '</style>' . "\n";
+  }
+
   ?>
 </head>
 <body <?php body_class(); ?> >

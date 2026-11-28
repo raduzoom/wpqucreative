@@ -1,5 +1,7 @@
 <?php
 
+include_once __DIR__ . '/view-placeholder-bg.php';
+
 /**
  * todo: transfer to plugin ( preview )
  * @return void
